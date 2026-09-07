@@ -14,7 +14,7 @@
 ## 핵심 특징
 
 1. 방탈출 퍼즐
-   전투와 스탯이 없다. 방마다 숨겨진 단서를 관찰하고 조합해 잠금장치(색 퍼즐, 키패드, 레버 조합, 자물쇠 휠)를 연다. 레버·휠·키패드가 공통 잠금 해제 패턴을 공유한다.
+   전투와 스탯이 없다. 방마다 숨겨진 단서를 관찰하고 조합해 잠금장치(색 퍼즐, 키패드, 레버 조합, 자물쇠 휠)를 연다. 각 퍼즐은 조건 검사 → 해제 연출의 같은 흐름으로 개별 구현되어 있다.
 2. 개 AI 회피
    저택 밖에서는 순찰하는 개를 피해 우주선까지 이동한다. 개 AI는 순찰·추격·수색 3상태로 동작하며 시야 판정과 은신 상태를 참조한다.
 3. 축소와 은신
@@ -31,7 +31,7 @@
 | 점프 | Space | Input Manager `Jump` |
 | 카메라 회전 | 마우스 이동 | `Mouse X` / `Mouse Y` |
 | 카메라 줌 | 마우스 휠 | `Mouse ScrollWheel` |
-| 상호작용 | E | 아이템 줍기, 키패드, 레버, 문, 책 퍼즐, 튜토리얼 UI, 카메라 전환 |
+| 상호작용 | E | 아이템 줍기, 키패드, 레버, 문, 책 퍼즐, 튜토리얼 UI, 카메라 전환, UI 토글 (`PlaneTrigger`) |
 | 자물쇠 휠 회전 | 마우스 왼쪽 클릭 | 3방 자물쇠, 일정 거리 안에서만 (`WheelClickHandler`) |
 | 축소 / 복귀 | X | 벨트 획득 후 (`PlayerScaleController.scaleKey`) |
 | 일시정지 | Esc | 엔딩 중에는 차단 |
@@ -48,7 +48,7 @@
    git clone https://github.com/yoonee123/Mei-Iaah.git C:\Mei
    ```
 
-3. Unity Hub에서 클론한 폴더를 프로젝트로 추가하고 연다. 첫 임포트는 에셋 양이 많아 10~20분 정도 걸린다.
+3. Unity Hub에서 클론한 폴더를 프로젝트로 추가하고 연다. 에셋 양이 많아 첫 임포트에 시간이 걸린다.
 4. `Assets/Mei_Iaah/Scenes/MainTitle.unity`를 열고 Play한다. 게임 본편 씬은 `Assets/Mei_Iaah/Scenes/Mei_iaah_Scene.unity`이다.
 
 빌드 씬 순서 (`ProjectSettings/EditorBuildSettings.asset`):
@@ -58,13 +58,14 @@
 | 0 | `Assets/Mei_Iaah/Scenes/MainTitle.unity` | 포함 (시작 씬) |
 | 1 | `Assets/Mei_Iaah/Scenes/Mei_iaah_Scene.unity` | 포함 (게임) |
 | - | `Assets/Mei_Iaah/Scenes/SampleScene.unity` | 제외 |
-| - | `Assets/Mei_Iaah/Scenes/IntroScene.unity` | 제외 |
+
+인트로 영상은 별도 씬이 아니라 `MainTitle` 씬의 `IntroController`가 재생한다. `EditorBuildSettings.asset`에 `IntroScene.unity` 경로가 남아 있지만 해당 파일은 저장소에 없는 잔존 항목이다. `Scripts/UI/IntroVideoPlayer.cs`는 어느 씬에도 연결되지 않은 미사용 스크립트다.
 
 ## 폴더 구조
 
 ```
 Assets/Mei_Iaah/
-  Scenes/            MainTitle (시작), Mei_iaah_Scene (게임), IntroScene, SampleScene
+  Scenes/            MainTitle (시작, 인트로 영상 재생 포함), Mei_iaah_Scene (게임), SampleScene (빌드 제외)
   Scripts/           게임 로직
     FirstRoom/       1방: 색 퍼즐(Book), 키패드, 열쇠, 문
     SecondRoom/      2방: 레버 조합, 로켓 부품 픽업
@@ -73,8 +74,8 @@ Assets/Mei_Iaah/
     Manager/         GameManager, LockManager, PuzzleManager, UIManager
     SavePoint/       체크포인트, 세이브, 스폰, 메뉴
     UI/              인벤토리, 일시정지, 튜토리얼, 인트로, 커서, 타자기 효과
-  AI_Dog/            개 모델·애니메이션과 AI 스크립트(순찰·추격·수색, 수풀 판정)
-  Assets/Mei/        플레이어 고양이 모델과 이동·카메라·은신 스크립트
+  AI_Dog/            개 모델·애니메이션과 AI 스크립트(순찰·추격·수색, 수풀 판정). 이동 스크립트는 에셋 샘플 컨트롤러를 수정해 사용, 상세는 THIRD_PARTY_ASSETS.md 참고
+  Assets/Mei/        플레이어 고양이 모델과 이동·카메라·은신 스크립트. 이동·카메라 스크립트는 에셋 샘플 컨트롤러를 수정해 사용, 상세는 THIRD_PARTY_ASSETS.md 참고
   Assets/            외부 출처 에셋 (가구, 저택, 나무, 지면, 효과음 등)
   Map/               1방 구조물, 키패드, 자물쇠, 시계 모델
   Puzzle/, Prefabs/  퍼즐·방 프리팹

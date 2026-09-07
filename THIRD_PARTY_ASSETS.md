@@ -14,8 +14,8 @@
 | `Assets/Mei_Iaah/Assets/Morgue Room PBR` | Modular PBR Morgue Room | `[TODO: 출처 확인]` | `info_morgueroom.txt`에 구성만 기재. 제작자·라이선스 없음 |
 | `Assets/Mei_Iaah/Assets/polygonTrees` | Polygon Trees (Props package) | `[TODO: 출처 확인]` | `toTheDeveloper/toTheDeveloper.pdf`: Unity Asset Store 판매 패키지. 제작자명·라이선스 조항 없음 (에셋 스토어 EULA로 추정) |
 | `Assets/Mei_Iaah/_MW Skybox` | City Street Skyboxes Vol. 1 | `[TODO: 출처 확인]` | `Documentation/Documentation City Street Skyboxes Vol. 1.txt`: 사용법만 기재 |
-| `Assets/Mei_Iaah/Assets/Mei` | 고양이 모델 Kitty_001 + 컨트롤러 샘플 | `[TODO: 출처 확인]` | `Render_Pipeline_Convert/Documentation.txt`에 Discord 지원 링크만 있음. `Scripts/` 안의 `CreatureMover`, `MovePlayerInput`, `PlayerCamera`는 이 에셋의 샘플 컨트롤러를 바탕으로 수정한 것으로 보임 |
-| `Assets/Mei_Iaah/AI_Dog` | 개 모델 Dog_001 + 애니메이션 | ithappy (추정) | 원래 `Assets/ithappy/Animals_FREE/`에 있던 파일을 이동한 것 (git 이력 기준). 폴더 안에 라이선스 파일 없음. `Scripts/`의 AI 로직은 자체 작성 |
+| `Assets/Mei_Iaah/Assets/Mei` | 고양이 모델 Kitty_001 + 컨트롤러 샘플 | ithappy (추정) | `Render_Pipeline_Convert/Documentation.txt`에 Discord 지원 링크만 있음. 폴더 구조가 `AI_Dog`(ithappy Animals_FREE)와 동일하고 `Scripts/CreatureMover.cs`가 ithappy 스크립트의 파생이므로 같은 제작자로 추정. `Scripts/`의 파생 스크립트: `CreatureMover.cs` (외부 골격 + 본인 수정: 발소리, 로켓 보유 시 점프 2배, Jump 구현), `MovePlayerInput.cs` (외부 코드 가능성 높음), `PlayerCamera.cs` (외부 코드 가능성 높음), `ThirdPersonCamera.cs` (외부 기반 + 본인 수정: wallMask, 보간) |
+| `Assets/Mei_Iaah/AI_Dog` | 개 모델 Dog_001 + 애니메이션 | ithappy (추정) | 원래 `Assets/ithappy/Animals_FREE/`에 있던 파일을 이동한 것 (git 이력 기준). 폴더 안에 라이선스 파일 없음. `Scripts/CreatureMoverAI.cs`는 `Assets/ithappy/Animals_FREE/Scripts/CreatureMoverAI.cs`에서 이동한 외부 스크립트 (94% 동일, 차이는 `using UnityEditor` 삭제와 `SetSpeedMultiplier` 17줄 추가뿐). 자체 작성 스크립트는 `CreatureAIInput.cs` (순찰·추격·수색 3상태 FSM), `PlayerBushState.cs`, `TriggerForwarder.cs`, `TriggerForwarderTeleport.cs` |
 
 ## 출처 문서를 찾지 못한 에셋
 
@@ -54,6 +54,8 @@
 | `Assets/Mei_Iaah/Aud_Vid/UseAud` | BGM, 효과음 (`MainMusic.mp3`, `Dog Bark Sound Effect.wav` 등) | 파일명이 외부 효과음 사이트 다운로드 형태. 개별 확인 필요 |
 | `Assets/Mei_Iaah/Aud_Vid/NotoSansKR-Medium.ttf` | Noto Sans KR 폰트 | Google Fonts, SIL Open Font License 1.1 (원본 라이선스 파일은 포함되지 않음) |
 | `Assets/Mei_Iaah/Map/Models`, `Map/Keypad`, `Map/key_lock`, `Map/Clock` | 1방 벽·가구, 키패드, 자물쇠, 시계 | 일부 자체 제작 가능성. `Map/Clock/Scripts/Clock.cs`는 외부 샘플로 보임 |
+| `Assets/Mei_Iaah/Pic` | 사진 이미지 (`KakaoTalk_*.png`, `Diary.jpg`, `Diary Pic.jpg`, `France.jpg` 등) | 색 퍼즐·단서용 사진. 촬영자·출처 `[TODO: 출처 확인]` |
+| `Assets/Mei_Iaah/Puzzle/Prefabs` | `Lever Switch.fbx`, `prf_lock_01.prefab`, `prf_v_key_03.prefab`, `RMB_28.prefab` | 파일명 형식상 외부 출처 가능성 `[TODO: 출처 확인]` |
 | `Assets/UIBlur` | UI 블러 셰이더 | |
 
 ## 기타
@@ -65,4 +67,4 @@
 
 - 라이선스 조항까지 확인된 에셋: 2개 (Dustyroom SFX, BenjaTheMaker Rockets)
 - 문서는 있으나 제작자 또는 라이선스가 불명확한 에셋: 6개
-- 문서가 전혀 없는 에셋 폴더: 32개 (위 표 기준)
+- 문서가 전혀 없는 에셋 폴더: 34개 (위 표 기준)
