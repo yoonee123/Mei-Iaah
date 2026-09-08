@@ -98,3 +98,62 @@
 - 구현이 끝나면 통합 전에 검증 단계(리뷰 에이전트 또는 `/code-review`)를 제안한다.
 - 대화가 길어져 초기 요구사항이 흐려질 조짐이 보이면 "확정된 사안 요약 후 새 세션 진행"을 제안한다.
 - 세션 하나에서 서로 다른 모듈(예: 데이터 로직과 UI 애니메이션)을 동시에 요청받으면, 분리 진행을 권한다.
+
+---
+
+## 6. 프로젝트 컨텍스트 (사실 정보)
+
+세션 시작 시 폴더를 다시 탐색하지 않도록 고정 사실을 적어 둔다. 바뀌면 이 절을 갱신한다.
+
+### 6-1. 환경
+
+- Unity 2022.3.62f3 LTS, URP 14.0.12, C#
+- 입력: 레거시 `UnityEngine.Input` (Input System 패키지 미사용)
+- 사용 패키지: TextMeshPro 3.0.7, Timeline 1.7.7, Test Framework 1.1.33, MCP for Unity (CoplayDev)
+- 테스트: 아직 없음. 추가 시 `Assets/Tests/EditMode`, `Assets/Tests/PlayMode`에 둔다.
+- asmdef 없음. 모든 스크립트가 Assembly-CSharp에 속한다.
+
+### 6-2. 폴더 규칙
+
+- **게임 코드는 `Assets/Mei_Iaah/` 아래에만 있다.** `Assets/` 루트의 나머지 폴더(Bucket, Furnitures, Mansion, Garden Props, polygonTrees 등)는 서드파티 에셋이며 수정하지 않는다.
+- 스크립트 위치
+  - `Assets/Mei_Iaah/Scripts/Manager/` 매니저
+  - `Assets/Mei_Iaah/Scripts/FirstRoom|SecondRoom|ThirdRoom|Outdoor/` 방별 퍼즐·트리거
+  - `Assets/Mei_Iaah/Scripts/SavePoint/` 체크포인트·세이브
+  - `Assets/Mei_Iaah/Scripts/UI/` UI 연결 코드
+  - `Assets/Mei_Iaah/AI_Dog/Scripts/` 개 AI
+  - `Assets/Mei_Iaah/Assets/Mei/Scripts/` 플레이어 이동·카메라
+- 플레이 씬: `Assets/Mei_Iaah/Scenes/MainTitle.unity` (타이틀), `Assets/Mei_Iaah/Scenes/Mei_iaah_Scene.unity` (본편 단일 씬)
+- 명세서: `Docs/` 아래 마크다운. 모듈 명세는 `Docs/Specs/<모듈명>.md`로 둔다.
+
+### 6-3. 핵심 클래스와 역할
+
+| 클래스 | 위치 | 역할 |
+|---|---|---|
+| `GameManager` | Manager | 싱글톤, DontDestroyOnLoad. 뉴게임 여부 플래그 |
+| `UIManager` | Manager | 싱글톤. `OpenUI/CloseUI(GameObject)` |
+| `LockManager` | Manager | 3방 자물쇠 휠 각도 판정, 서랍 열림 연출 |
+| `PuzzleManager` | Manager | 1방 색 퍼즐 버튼 목록 관리 |
+| `Inventory` | UI | 열쇠·손전등·벨트·로켓 보유 플래그와 Add/Remove |
+| `SaveSystem` | SavePoint | static. 플레이어 위치 저장·로드·삭제 |
+| `Checkpoint`, `PlayerSpawnManager` | SavePoint | 체크포인트 트리거와 스폰 |
+| `CreatureAIInput` | AI_Dog | 개 AI. `AwarenessState` 순찰·추격·수색, 시야 범위·추격 배속 파라미터 |
+| `PlayerBushState`, `PlayerStealthState` | AI_Dog / Mei | 수풀 은신 판정 |
+| `PlayerScaleController` | ThirdRoom | 축소 능력 |
+| `SpaceshipEndingTrigger` | Outdoor | 엔딩 시퀀스 진입 |
+
+### 6-4. 코딩 규약
+
+- 네임스페이스: 플레이어·AI 계열만 `Controller`, 나머지는 전역. 새 코드는 기존 폴더의 관례를 따르고 임의로 네임스페이스를 늘리지 않는다.
+- 싱글톤은 `public static X Instance` + Awake 중복 제거 패턴. 새 매니저도 같은 형태.
+- 주석은 한국어. 이모지 주석(✅ 🔥)은 새 코드에 넣지 않는다.
+- 인스펙터 노출은 `public` 필드 관례. 새 코드는 `[SerializeField] private`를 우선하되 기존 파일 수정 시 파일의 관례를 따른다.
+- 아이템 소지는 `Inventory`의 bool 플래그로 관리한다. 새 아이템은 여기에 추가한다.
+- 씬은 본편 단일 씬이므로 방 전환은 텔레포트(`TeleportByKey`, `TriggerForwarderTeleport`)로 처리한다.
+
+### 6-5. 검증 시 Unity MCP 사용
+
+- 컴파일 확인: `refresh_unity` 후 `read_console`로 에러 유무 확인
+- 테스트: `run_tests` (EditMode 우선)
+- 런타임 확인: `manage_editor`로 Play Mode 진입 후 `read_console`
+- 리뷰 에이전트는 코드 읽기만으로 끝내지 말고 위 셋 중 하나 이상을 실제로 실행해 결과를 보고한다.
