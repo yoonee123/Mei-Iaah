@@ -109,7 +109,8 @@
 
 - Unity 2022.3.62f3 LTS, URP 14.0.12, C#
 - 입력: 레거시 `UnityEngine.Input` (Input System 패키지 미사용)
-- 사용 패키지: TextMeshPro 3.0.7, Timeline 1.7.7, Test Framework 1.1.33, MCP for Unity (CoplayDev)
+- 사용 패키지: TextMeshPro 3.0.7, Timeline 1.7.7, Test Framework 1.1.33
+- MCP for Unity (CoplayDev)는 **manifest에 커밋하지 않는다** (공개 저장소 정리 시 제거됨). 검증 절차에서 Unity MCP가 필요하면 `/unity-mcp` 스킬로 로컬에만 추가하고, `Packages/manifest.json`·`packages-lock.json` 변경은 커밋에서 제외한다.
 - 테스트: 아직 없음. 추가 시 `Assets/Tests/EditMode`, `Assets/Tests/PlayMode`에 둔다.
 - asmdef 없음. 모든 스크립트가 Assembly-CSharp에 속한다.
 
