@@ -143,7 +143,7 @@
 | `PlayerScaleController` | ThirdRoom | 축소 능력 |
 | `SpaceshipEndingTrigger` | Outdoor | 엔딩 시퀀스 진입 |
 
-작성자 구분 (2026-09-08 확정): `Assets/Mei_Iaah` 스크립트 55개 중 미사용 3개(`KeyInventory`, `PlayerStealthState`, `IntroVideoPlayer`)를 뺀 52개가 집계 대상. 그중 43개가 팀장 본인 작성. 팀원 작성은 `KeyResponder`, `PickupKey` 2개. ithappy 샘플 파생 5개(`CreatureMoverAI`, `CreatureMover`, `MovePlayerInput`, `PlayerCamera`, `ThirdPersonCamera`)와 외부 에셋 동봉 2개(`RocketRotator`, `Clock`)는 본인 작성이 아니다. 담당 범위 원문은 `Docs/Portfolio_Spec.md` 5절.
+작성자 구분 (2026-09-08 확정): `Assets/Mei_Iaah` 스크립트 55개 중 미사용 3개(`KeyInventory`, `PlayerStealthState`, `IntroVideoPlayer`)를 뺀 52개가 집계 대상. 그중 43개가 팀장 본인 작성. 팀원 작성은 `KeyResponder`, `PickupKey` 2개. ithappy 샘플 파생 5개(`CreatureMoverAI`, `CreatureMover`, `MovePlayerInput`, `PlayerCamera`, `ThirdPersonCamera`)와 외부 에셋 동봉 2개(`RocketRotator`, `Clock`)는 본인 작성이 아니다. 담당 범위 원문은 Portfolio 저장소(`C:NITYWORKSPACEPORTFOLIO`)̝� `PROJECTS/MEI_IAAH/SPEC.MD` 5̠� (2026-09-08 ̝�ˏ�).
 
 ### 6-4. 코딩 규약
 
