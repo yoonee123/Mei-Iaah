@@ -2,6 +2,8 @@
 
 작성일: 2026-09-08
 
+> 2026-09-08: 포트폴리오 문서와 빌드 스크립트(`Portfolio_PRD.md`, `Portfolio_Spec.md`, `Specs/Portfolio_PPT_Revision.md`, `portfolio_build/`, pptx)는 별도 저장소 `C:/Unity/Workspace/Portfolio` 로 이동했다. 아래 본문의 해당 경로 언급은 이동 전 기준이다.
+
 현재 저장소(`yoonee123/Mei-Iaah`)는 외부 에셋과 대용량 미디어를 포함한 전체 Unity 프로젝트다. 채용 담당자에게 코드를 보여 주는 목적이라면, 재배포 문제가 없는 파일만 담은 별도의 공개 저장소를 만드는 편이 안전하다. 이 문서는 그 저장소를 만들 때의 범위와 절차를 정리한 것이다. **이 문서는 계획이며, 실제 저장소 생성과 push는 작성자가 직접 수행한다.**
 
 ## 1. 목적
