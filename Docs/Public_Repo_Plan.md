@@ -34,20 +34,20 @@
 
 원본 프로젝트에서 `find`로 확인한 결과다. 각 `.cs`에는 같은 이름의 `.cs.meta`가 있고, 폴더에도 `.meta`가 있다. 스크립트 폴더 안에 `.cs` / `.meta` 이외 파일은 없다.
 
-**게임 로직 `Assets/Mei_Iaah/Scripts/` → `Scripts/` (43개, 전부 포함)**
+**게임 로직 `Assets/Mei_Iaah/Scripts/` → `Scripts/` (41개. 미사용 `KeyInventory.cs`, `IntroVideoPlayer.cs` 2개는 제외)**
 
 | 하위 폴더 | 파일 |
 |---|---|
 | `FirstRoom/Book/` | `ColorChanger.cs`, `ColorPuzzleManager.cs`, `PuzzleTrigger.cs` |
 | `FirstRoom/Door/` | `DoorInteract.cs` |
-| `FirstRoom/Key/` | `KeyInventory.cs`, `KeyResponder.cs`, `PickupKey.cs` |
+| `FirstRoom/Key/` | `KeyResponder.cs`, `PickupKey.cs` (팀원 작성. README 담당 범위에 표기) — `KeyInventory.cs`는 미사용이라 제외 |
 | `FirstRoom/Keypad/` | `KeypadTrigger.cs`, `KeypadUI.cs` |
 | `SecondRoom/` | `LeverController.cs`, `LeverManager.cs`, `RocketPickup.cs` |
 | `ThirdRoom/` | `BeltPickup.cs`, `CameraSwitcher.cs`, `LampCollider.cs`, `LightPickup.cs`, `LockWheel.cs`, `PlayerScaleController.cs` |
 | `Outdoor/` | `OutdoorTriggerHandler.cs`, `SpaceshipEndingTrigger.cs` |
 | `Manager/` | `GameManager.cs`, `LockManager.cs`, `PuzzleManager.cs`, `UIManager.cs` |
 | `SavePoint/` | `Checkpoint.cs`, `MenuController.cs`, `PlayerSpawnManager.cs`, `SaveSystem.cs` |
-| `UI/` | `CursorManager.cs`, `ExitButton.cs`, `IntroController.cs`, `IntroVideoPlayer.cs`, `Inventory.cs`, `ItemPickupUI.cs`, `PauseBlocker.cs`, `PauseMenu.cs`, `PauseMusic.cs`, `PlaneTrigger.cs`, `TutorialTrigger.cs`, `TypewriterEffect.cs`, `WheelClickHandler.cs` |
+| `UI/` | `CursorManager.cs`, `ExitButton.cs`, `IntroController.cs`, `Inventory.cs`, `ItemPickupUI.cs`, `PauseBlocker.cs`, `PauseMenu.cs`, `PauseMusic.cs`, `PlaneTrigger.cs`, `TutorialTrigger.cs`, `TypewriterEffect.cs`, `WheelClickHandler.cs` |
 | (루트) | `GameBGMPlayer.cs`, `TeleportByKey.cs` (디버그용, README에 표기) |
 
 **개 AI `Assets/Mei_Iaah/AI_Dog/Scripts/` → `Scripts/AI_Dog/` (4개 포함, 1개 제외)**
@@ -123,7 +123,7 @@ git init -b main
 $src = "C:\Mei"   # 원본 프로젝트 루트
 
 # 게임 로직
-robocopy "$src\Assets\Mei_Iaah\Scripts" ".\Scripts" /E
+robocopy "$src\Assets\Mei_Iaah\Scripts" ".\Scripts" /E /XF KeyInventory.cs KeyInventory.cs.meta IntroVideoPlayer.cs IntroVideoPlayer.cs.meta
 
 # 개 AI (ithappy 파생 CreatureMoverAI는 라이선스 확인 전까지 제외)
 robocopy "$src\Assets\Mei_Iaah\AI_Dog\Scripts" ".\Scripts\AI_Dog" /E /XF CreatureMoverAI.cs CreatureMoverAI.cs.meta
@@ -218,7 +218,7 @@ git push -u origin main
 - [ ] 저장소를 시크릿 창에서 열어 README의 이미지·링크가 모두 보이는지 확인
 - [ ] `Scripts/` 안에 외부 스크립트(`RocketRotator.cs`, `Clock.cs`)가 없는지 확인
 - [ ] `Scripts/AI_Dog/CreatureMoverAI.cs`와 `Scripts/Player/` 컨트롤러 4개(`CreatureMover`, `MovePlayerInput`, `PlayerCamera`, `ThirdPersonCamera`)의 원본 에셋 라이선스 확인 결과를 README 또는 THIRD_PARTY_ASSETS.md에 기록하고, 허용되지 않으면 제외
-- [ ] 미사용 `PlayerStealthState.cs`가 복사되지 않았는지 확인
-- [ ] 라이선스 확인 전이라면 `Scripts/AI_Dog/CreatureMoverAI.cs`와 `Scripts/Player/` 폴더가 없는지 확인. `Scripts/` 안의 `.cs` 개수는 47개(게임 로직 43 + 개 AI 4)여야 한다
+- [ ] 미사용 `PlayerStealthState.cs`, `KeyInventory.cs`, `IntroVideoPlayer.cs`가 복사되지 않았는지 확인
+- [ ] 라이선스 확인 전이라면 `Scripts/AI_Dog/CreatureMoverAI.cs`와 `Scripts/Player/` 폴더가 없는지 확인. `Scripts/` 안의 `.cs` 개수는 45개(게임 로직 41 + 개 AI 4)여야 한다. 그중 본인 작성은 43개, 팀원 작성은 `KeyResponder.cs`, `PickupKey.cs` 2개
 - [ ] `THIRD_PARTY_ASSETS.md`의 `[TODO: 출처 확인]` 항목을 가능한 만큼 채움
 - [ ] 원본 저장소(`Mei-Iaah`)는 Private으로 전환하거나, README 상단에 "외부 에셋 포함, 재배포 금지" 문구가 있는지 확인

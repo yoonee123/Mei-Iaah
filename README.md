@@ -90,17 +90,21 @@ Docs/                포트폴리오 명세, 공개 저장소 계획
 역할: 팀장
 
 담당:
-- 1방: 키패드, 색깔 탐색 퍼즐
+- 1방: 키패드, 색깔 탐색 퍼즐, 문
 - 2방: 레버 조합, 로켓 부품 (전부)
 - 3방: 자물쇠 휠, 손전등, 벨트, 축소 (전부)
 - 야외: 개 AI, 수풀 은신, 우주선 엔딩 시퀀스 (전부)
-- 공통: 인벤토리, 체크포인트 세이브, UI의 Unity 연결 코드
+- 공통: 인벤토리, 체크포인트 세이브, 인트로 재생 로직, UI의 Unity 연결 코드
 - 팀 리딩: 일정, 분업
 
 비담당:
-- 1방 열쇠·문 (팀원)
-- 인트로 영상과 인트로 재생 로직
+- 1방 열쇠 스크립트 2개 (팀원: `KeyResponder`, `PickupKey`)
+- 인트로 영상 제작 (재생 로직은 담당)
 - UI 이미지·디자인 제작 (연결 코드만 담당)
+
+담당 스크립트 수 (2026-09-08, `Assets/Mei_Iaah` 기준):
+- 전체 52개 = 파일 55개 − 미사용 3개 (`KeyInventory`, `PlayerStealthState`, `IntroVideoPlayer`)
+- 본인 작성 43개. 나머지 9개는 팀원 2개, ithappy 샘플 파생 5개 (`CreatureMoverAI`, `CreatureMover`, `MovePlayerInput`, `PlayerCamera`, `ThirdPersonCamera`), 외부 에셋 동봉 2개 (`RocketRotator`, `Clock`)
 
 ## 서드파티 에셋 고지
 
