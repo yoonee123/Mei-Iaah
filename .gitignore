@@ -73,3 +73,10 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Personal portfolio files (contain contact info, ID photo, education history) - never commit
+/Docs/Portfolio_정서윤.pptx
+/Docs/portfolio_build/
+
+# Claude Code worktrees
+/.claude/worktrees/
